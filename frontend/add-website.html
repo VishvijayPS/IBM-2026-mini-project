@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Website - Secure Password Manager</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        color: #2f3640;
+        transition: all 0.3s ease;
+      }
+
+      /* Dark Theme */
+      body.dark {
+        background-color: #1e1e2f;
+        color: #f5f6fa;
+      }
+
+      /* Navigation Bar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 3rem;
+        background: linear-gradient(90deg, #4a00e0, #8e2de2);
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      nav span {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      nav div a,
+      nav div button {
+        margin-left: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      nav div a {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      nav div a:hover {
+        background-color: rgba(255, 255, 255, 0.35);
+      }
+
+      nav div button {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      nav div button:hover {
+        background-color: rgba(255, 255, 255, 0.35);
+      }
+
+      /* Container */
+      .container {
+        max-width: 800px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      body.dark .container {
+        background-color: #2f2f41;
+      }
+
+      .container h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+      }
+
+      /* Form Inputs */
+      .container input {
+        width: calc(50% - 10px);
+        padding: 0.7rem 1rem;
+        margin: 0.5rem 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+      }
+
+      body.dark .container input {
+        background-color: #3b3b5c;
+        border: 1px solid #555;
+        color: #f5f6fa;
+      }
+
+      .container input:focus {
+        outline: none;
+        border-color: #8e2de2;
+        box-shadow: 0 0 5px #8e2de2;
+      }
+
+      /* Buttons */
+      .container button {
+        padding: 0.7rem 1.5rem;
+        margin: 0.5rem 5px;
+        border-radius: 8px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        background: linear-gradient(90deg, #4a00e0, #8e2de2);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .container button:hover {
+        opacity: 0.9;
+      }
+
+      /* Password List */
+      .password-list {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+
+      .password-card {
+        padding: 1rem;
+        background-color: #f1f2f6;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      body.dark .password-card {
+        background-color: #3b3b5c;
+      }
+
+      .password-card b {
+        word-break: break-all;
+      }
+
+      .password-card button {
+        background: #8e2de2;
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      .password-card button:hover {
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin: 4rem 0 1rem;
+        font-size: 0.9rem;
+        color: #636e72;
+      }
+
+      body.dark footer {
+        color: #dcdde1;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .container input {
+          width: 100%;
+          margin: 0.5rem 0;
+        }
+        .container button {
+          width: 100%;
+          margin: 0.5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span>🔐 Secure Password Manager</span>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Add / View Passwords</h2>
+      <div class="form">
+        <input id="site" placeholder="Website" />
+        <input id="sitePass" placeholder="Password" />
+        <button onclick="doSave()">Save Password</button>
+      </div>
+      <div class="password-list" id="passwordList"></div>
+    </div>
+
+    <footer>&copy; 2026 Secure Password Manager. All rights reserved.</footer>
+
+    <script>
+      // Dark/Light Theme Toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+      }
+
+      // Dummy current user check
+      const currentUser = localStorage.getItem("currentUser");
+      if (!currentUser) {
+        alert("Login first!");
+        window.location.href = "login.html";
+      }
+
+      // Dummy storage for passwords
+      let passwords = [];
+
+      // Save password
+      async function savePassword(site, password) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            if (site && password) {
+              passwords.push({ site, password });
+              resolve({ message: "Password saved successfully" });
+            } else {
+              resolve({ message: "Please enter website and password" });
+            }
+          }, 200);
+        });
+      }
+
+      // Get passwords
+      async function getPasswords() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(passwords);
+          }, 200);
+        });
+      }
+
+      // Save button logic
+      async function doSave() {
+        const site = document.getElementById("site").value;
+        const sitePass = document.getElementById("sitePass").value;
+
+        const data = await savePassword(site, sitePass);
+        alert(data.message);
+        loadPasswords();
+        document.getElementById("site").value = "";
+        document.getElementById("sitePass").value = "";
+      }
+
+      // Load passwords to UI
+      async function loadPasswords() {
+        const list = document.getElementById("passwordList");
+        list.innerHTML = "";
+        const data = await getPasswords();
+
+        data.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "password-card";
+          card.innerHTML = `<b>${item.site}</b> : <span>${item.password}</span>
+                          <button onclick="copyPassword(${index})">Copy</button>`;
+          list.appendChild(card);
+        });
+      }
+
+      // Copy password
+      function copyPassword(index) {
+        const pass = passwords[index].password;
+        navigator.clipboard.writeText(pass);
+        alert("Password copied to clipboard!");
+      }
+
+      // Logout
+      function logout() {
+        localStorage.removeItem("currentUser");
+        alert("Logged out successfully!");
+        window.location.href = "login.html";
+      }
+
+      // Initial load
+      loadPasswords();
+    </script>
+  </body>
+</html>

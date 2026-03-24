@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Password Manager</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        color: #2f3640;
+        line-height: 1.6;
+        transition: all 0.3s ease;
+      }
+
+      /* Dark Theme */
+      body.dark {
+        background-color: #1e1e2f;
+        color: #f5f6fa;
+      }
+
+      /* Navigation Bar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 3rem;
+        background: linear-gradient(90deg, #4a00e0, #8e2de2);
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      nav span {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      nav div a,
+      nav div button {
+        margin-left: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      nav div a {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      nav div a:hover {
+        background-color: rgba(255, 255, 255, 0.35);
+      }
+
+      nav div button {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      nav div button:hover {
+        background-color: rgba(255, 255, 255, 0.35);
+      }
+
+      /* Container */
+      .container {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      body.dark .container {
+        background-color: #2f2f41;
+      }
+
+      .container h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .container p {
+        font-size: 1.1rem;
+        color: #636e72;
+      }
+
+      body.dark .container p {
+        color: #dcdde1;
+      }
+
+      /* Buttons in container */
+      .container .actions {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .container .actions a {
+        padding: 0.7rem 1.5rem;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #4a00e0, #8e2de2);
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .container .actions a:hover {
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin: 4rem 0 1rem;
+        font-size: 0.9rem;
+        color: #636e72;
+      }
+
+      body.dark footer {
+        color: #dcdde1;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .container {
+          margin: 2rem 1rem;
+        }
+        .container .actions {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span>🔐 Secure Password Manager</span>
+      <div>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="add-website.html">Add Website</a>
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Welcome to Secure Password Manager</h2>
+      <p>
+        Manage your passwords securely and efficiently. Keep all your
+        credentials safe with encryption and organize them for quick access.
+      </p>
+      <div class="actions">
+        <a href="register.html">Get Started</a>
+        <a href="login.html">Login Now</a>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Secure Password Manager. All rights reserved.</footer>
+
+    <script>
+      // Dark/Light Theme Toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+      }
+
+      // Dummy Logout Function
+      function logout() {
+        alert("You have been logged out!");
+      }
+    </script>
+  </body>
+</html>
